@@ -1,0 +1,62 @@
+<div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="relative overflow-x-auto bg-white rounded-lg shadow-sm border border-red-100">
+        <table class="w-full text-sm text-left rtl:text-right text-gray-900">
+            <thead class="text-xs uppercase bg-white border-b-2 border-red-600">
+                <tr>
+                    <th scope="col" class="px-6 py-4 text-red-600">Nome da Campanha</th>
+                    <th scope="col" class="px-6 py-4 text-red-600">Tipo Sanguíneo</th>
+                    <th scope="col" class="px-6 py-4 text-red-600">Ação</th>
+                </tr>
+            </thead>
+            <tbody id="campanhasTable">
+                <tr class="bg-transparent border-b border-red-100">
+                    <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">Sangue pela Vida</th>
+                    <td class="px-6 py-4">O+</td>
+                    <td class="px-6 py-4">
+                        <button onclick="participarCampanha(this, 'Sangue pela Vida', 'O+')" class="font-medium text-red-600 hover:text-red-800 hover:underline">Participar</button>
+                    </td>
+                </tr>
+                <tr class="bg-transparent border-b border-red-100">
+                    <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">Doe Esperança</th>
+                    <td class="px-6 py-4">A-</td>
+                    <td class="px-6 py-4">
+                        <button onclick="participarCampanha(this, 'Doe Esperança', 'A-')" class="font-medium text-red-600 hover:text-red-800 hover:underline">Participar</button>
+                    </td>
+                </tr>
+                <tr class="bg-transparent border-b border-red-100">
+                    <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">Gotas de Solidariedade</th>
+                    <td class="px-6 py-4">B+</td>
+                    <td class="px-6 py-4">
+                        <button onclick="participarCampanha(this, 'Gotas de Solidariedade', 'B+')" class="font-medium text-red-600 hover:text-red-800 hover:underline">Participar</button>
+                    </td>
+                </tr>
+                <tr class="bg-transparent border-b border-red-100">
+                    <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">Hemocentro Unificado</th>
+                    <td class="px-6 py-4">AB-</td>
+                    <td class="px-6 py-4">
+                        <button onclick="participarCampanha(this, 'Hemocentro Unificado', 'AB-')" class="font-medium text-red-600 hover:text-red-800 hover:underline">Participar</button>
+                    </td>
+                </tr>
+                <tr class="bg-transparent">
+                    <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap">Campanha Emergencial</th>
+                    <td class="px-6 py-4">O- (Doador Universal)</td>
+                    <td class="px-6 py-4">
+                        <button onclick="participarCampanha(this, 'Campanha Emergencial', 'O-')" class="font-medium text-red-600 hover:text-red-800 hover:underline">Participar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal de Confirmação -->
+<div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-sm mx-4 border-2 border-red-500">
+        <h3 class="text-lg font-bold text-gray-900 mb-4">Confirmar Participação</h3>
+        <p class="text-gray-600 mb-4" id="modalMessage">Você tem certeza que deseja participar desta campanha?</p>
+        <div class="flex justify-end space-x-3">
+            <button onclick="fecharModal()" class="px-4 py-2 text-gray-600 hover:text-gray-800">Cancelar</button>
+            <button onclick="confirmarParticipacao()" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">Confirmar</button>
+        </div>
+    </div>
+</div>
